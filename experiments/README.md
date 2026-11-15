@@ -19,7 +19,7 @@ experiments/
 
 ## Data
 
-The image pairs are available on Zenodo (doi: 10.5281/zenodo.18457879). Place them in `dataset/` or set
+The image pairs are available on Zenodo (doi: 10.5281/zenodo.18457878). Place them in `dataset/` or set
 `S2F_DATASET_ROOT`. Each manifest in `splits/` lists one sample per row (folder relative to the dataset root,
 condition, Young's modulus, pixel-size setting, colour-scale limit and substrate setting):
 
