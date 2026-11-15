@@ -8,16 +8,24 @@ tags:
   - gan
 license: mit
 ---
+[![DOI](https://zenodo.org/badge/1164156159.svg)](https://doi.org/10.5281/zenodo.20759318)
 
 # Shape2Force (S2F)
 
-Predict force maps from bright-field microscopy images of single-cell or spheroid. 
+Predict traction-stress maps from bright-field images of single cells and spheroids.
 
 If you find this software useful, please cite:
 
-Lautaro Baro#, Kaveh Shahhosseini#, Amparo Andrés-Bordería, Claudio Angione*, and Maria Angeles Juanes*. **"Shape-to-force (S2F): Predicting Cell Traction Forces from LabelFree Imaging"**, 2026.
+Lautaro Baro#, Kaveh Shahhosseini#, Amparo Andrés-Bordería, Claudio Angione*, and Maria Angeles Juanes*. **"Shape-to-Force (S2F): Predicting Cellular Traction Stress from Label-Free Imaging"**, 2026.
 
+## Checkpoints
 
+| checkpoint | model | input |
+|---|---|---|
+| `ckp/single_cell/ckp_singlecell_GN.pth` | S2F + substrate | bright-field image and substrate setting |
+| `ckp/single_cell/ckp_singlecell_GN_image_only.pth` | S2F | bright-field image |
+| `ckp/spheroid/ckp_spheroid_GN.pth` | S2F | bright-field image |
+| `ckp/spheroid/ckp_spheroid_FN.pth` | supervised attention U-Net (11.8 M parameters) | bright-field image |
 
 ---
 
@@ -35,14 +43,14 @@ streamlit run app.py
 1. Choose Model type: Single cell or Spheroid
 2. Place checkpoints (`.pth`) in `S2FApp/ckp/` for local use.
 3. Select a Checkpoint from `ckp/`
-4. For single-cell: pick Substrate (e.g. fibroblasts_PDMS)
+4. For S2F + substrate: choose the substrate setting (preset, default 6 kPa, or manual values)
 5. Upload an image or pick from `samples/`
 6. Click Run prediction
 
 ---
 ### 2. Web App Online
 
-Use the [online app](https://huggingface.co/spaces/Angione-Lab/Shape2force) on Hugging Face. 
+Use the [online app](https://huggingface.co/spaces/Angione-Lab/Shape2Force) (version 1.2.0) on Hugging Face.
 
 <p align="center">
   <img src="./S2FApp/res/ss.png" width="450" alt="Shape2Force Web App" />
@@ -94,6 +102,12 @@ python -m training.train \
   --resume ckp/last_checkpoint.pth \
   --epochs 150
 ```
+
+---
+
+### 5. Baselines and Ablations
+
+Evaluation of the released checkpoints and the baseline and ablation models: see [`experiments/README.md`](experiments/README.md).
 
 ---
 
